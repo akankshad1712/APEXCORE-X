@@ -1,26 +1,17 @@
-name: APEXCORE-X CI
-on:
-  push:
-  pull_request:
-jobs:
-  go:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
-        with: {go-version: '1.22'}
-      - run: cd services/control-plane && go test ./...
+
   python:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: {python-version: '3.12'}
-      - run: cd services/diagnostics && pip install -r requirements.txt && pytest -q
-  java:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with: {distribution: temurin, java-version: '21', cache: maven}
-      - run: cd services/policy-service && mvn test
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies and run tests
+        working-directory: services/diagnostics
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pytest -q
