@@ -1,206 +1,148 @@
 # ⚡ APEXCORE-X
 
-### Distributed Edge Infrastructure Control · Observability · Reliability Engineering
+### Distributed Edge Infrastructure Control & Intelligent Reliability Platform
 
 <p align="center">
-  <strong>Building the foundations for observable, policy-driven, and verifiable infrastructure operations.</strong>
+  <strong>Systems Engineering | Distributed Systems | Platform Engineering | Observability | Infrastructure Automation</strong>
 </p>
 
 <p align="center">
-  <a href="https://github.com/akankshad1712/APEXCORE-X">
-    <img src="https://img.shields.io/badge/APEXCORE--X-Distributed%20Infrastructure-111827?style=for-the-badge&logo=github" alt="APEXCORE-X"/>
-  </a>
-  <img src="https://img.shields.io/badge/Go-1.22-00ADD8?style=for-the-badge&logo=go&logoColor=white" alt="Go"/>
-  <img src="https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
-  <img src="https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java"/>
-  <img src="https://img.shields.io/badge/C-Systems%20Programming-A8B9CC?style=for-the-badge&logo=c&logoColor=black" alt="C"/>
+  <img src="https://img.shields.io/badge/PROJECT-APEXCORE--X-111827?style=for-the-badge"/>
+  <img src="https://img.shields.io/badge/ARCHITECTURE-DISTRIBUTED-6C5CE7?style=for-the-badge"/>
+  <img src="https://img.shields.io/badge/ENGINEERING-POLYGLOT-0077B6?style=for-the-badge"/>
 </p>
 
 <p align="center">
-  <a href="https://github.com/akankshad1712/APEXCORE-X/actions">
-    <img src="https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white" alt="GitHub Actions"/>
-  </a>
-  <img src="https://img.shields.io/badge/Architecture-Polyglot%20Services-6D5DFB?style=flat-square" alt="Polyglot Services"/>
-  <img src="https://img.shields.io/badge/Focus-Systems%20Engineering-0F766E?style=flat-square" alt="Systems Engineering"/>
-  <img src="https://img.shields.io/badge/Status-Engineering%20MVP-F59E0B?style=flat-square" alt="Engineering MVP"/>
+  <img src="https://img.shields.io/badge/C-Systems%20Programming-A8B9CC?style=flat-square&logo=c"/>
+  <img src="https://img.shields.io/badge/Go-Control%20Plane-00ADD8?style=flat-square&logo=go"/>
+  <img src="https://img.shields.io/badge/Python-Diagnostics-3776AB?style=flat-square&logo=python"/>
+  <img src="https://img.shields.io/badge/Java-Backend-ED8B00?style=flat-square&logo=openjdk"/>
+  <img src="https://img.shields.io/badge/Docker-Containerization-2496ED?style=flat-square&logo=docker"/>
+  <img src="https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?style=flat-square&logo=githubactions"/>
+</p>
+
+<p align="center">
+  <a href="https://github.com/akankshad1712/APEXCORE-X">Repository</a> ·
+  <a href="https://github.com/akankshad1712/APEXCORE-X/actions">CI Pipeline</a> ·
+  <a href="https://github.com/akankshad1712/APEXCORE-X/issues">Issues</a>
 </p>
 
 ---
 
-## 01 · Project Overview
+## 1. Project Overview
 
-Modern infrastructure operates across distributed environments where network connectivity, resource availability, service health, and operational state can change unexpectedly.
+**APEXCORE-X** is a distributed infrastructure engineering platform designed around modular services, edge-system foundations, control-plane architecture, diagnostics, policy-oriented operations, and infrastructure reliability.
 
-APEXCORE-X is a polyglot infrastructure engineering project exploring how distributed edge environments can be managed through modular services, structured contracts, diagnostics, and policy-oriented operations.
+The project explores a unified engineering architecture combining low-level systems programming, backend development, distributed coordination, and infrastructure automation.
 
-The repository brings together service foundations written in **C, Go, Python, and Java**, with an emphasis on modular architecture and automated testing.
+It uses multiple programming languages to separate infrastructure responsibilities into independently organized components.
 
-### Engineering vision
+### Core engineering domains
 
-Build infrastructure software that can:
+- Distributed infrastructure management.
+- Edge computing and systems programming.
+- Control-plane architecture.
+- Backend and API engineering.
+- Diagnostics and system observability.
+- Policy-driven operations.
+- Infrastructure security.
+- Automated testing and CI/CD.
+- Reliability and recovery engineering.
 
-- Represent and coordinate distributed infrastructure components.
-- Establish clear communication boundaries between services.
-- Validate incoming data and operational events.
-- Provide a foundation for infrastructure diagnostics.
-- Separate policy decisions from control-plane responsibilities.
-- Support traceable and reviewable operational workflows.
-- Verify software behavior through automated tests.
+### Project vision
 
-> **Engineering principle:** Infrastructure operations should be observable, controlled, explainable, and verifiable.
+Build a modular infrastructure platform that can coordinate distributed components, understand operational state, evaluate system conditions, and support controlled infrastructure operations.
 
-## 02 · Project Objectives
 
-| Domain | Engineering objective |
-|---|---|
-| Systems programming | Explore lightweight edge-agent foundations using C. |
-| Distributed systems | Establish a modular control-plane architecture using Go. |
-| Backend engineering | Develop independently testable service components. |
-| Diagnostics | Provide a Python-based diagnostics API foundation. |
-| Policy engineering | Separate policy-oriented responsibilities into a Java service. |
-| Interoperability | Organize shared service contracts. |
-| Reliability | Emphasize validation, predictable behavior, and testability. |
-| Engineering quality | Automate service testing through GitHub Actions. |
 
-## 03 · System Architecture
-
-APEXCORE-X is organized around independently developed service components.
+## 2. System Architecture
 
 ```mermaid
 flowchart TB
-    subgraph EDGE["EDGE ENVIRONMENT"]
+
+    OP["Infrastructure Operator"]
+
+    subgraph EDGE["EDGE COMPUTING LAYER"]
         AGENT["C Edge Agent"]
-        NODES["Simulated Edge Nodes"]
-        AGENT --> NODES
+        NODE["Edge Nodes"]
+        HEALTH["Node Health"]
+        AGENT --> NODE
+        NODE --> HEALTH
     end
 
-    subgraph PLATFORM["APEXCORE-X SERVICE LAYER"]
-        CONTROL["Go Control Plane"]
-        DIAGNOSTICS["Python Diagnostics Service"]
-        POLICY["Java Policy Service"]
+    subgraph CONTROL["CONTROL PLANE"]
+        GO["Go Control Plane"]
+        REG["Node Registry"]
+        EVENT["Event Processing"]
+        STATE["State Management"]
+        GO --> REG
+        GO --> EVENT
+        EVENT --> STATE
     end
 
-    subgraph CONTRACTS["SHARED CONTRACTS"]
-        JSON["JSON Schema"]
-        PROTO["Protocol Definitions"]
+    subgraph SERVICES["SERVICE LAYER"]
+        PY["Python Diagnostics"]
+        JAVA["Java Policy Service"]
+        API["Backend APIs"]
     end
 
-    subgraph ENGINEERING["ENGINEERING QUALITY"]
-        TESTS["Automated Tests"]
-        CI["GitHub Actions"]
-        DOCS["Architecture & Security Documentation"]
+    subgraph OBS["OBSERVABILITY"]
+        OTEL["OpenTelemetry"]
+        PROM["Prometheus"]
+        GRAF["Grafana"]
+        LOG["Structured Logging"]
     end
 
-    NODES --> CONTROL
-    CONTROL -.-> DIAGNOSTICS
-    CONTROL -.-> POLICY
+    subgraph SECURITY["SECURITY"]
+        AUTH["Authentication"]
+        RBAC["Authorization"]
+        AUDIT["Audit Logging"]
+    end
 
-    JSON -.-> CONTROL
-    JSON -.-> DIAGNOSTICS
-    PROTO -.-> CONTROL
+    OP --> GO
+    HEALTH --> GO
+    GO --> PY
+    GO --> JAVA
+    PY --> API
+    JAVA --> API
 
-    CONTROL --> TESTS
-    DIAGNOSTICS --> TESTS
-    POLICY --> TESTS
-    TESTS --> CI
-    DOCS -.-> PLATFORM
+    GO --> OTEL
+    PY --> OTEL
+    JAVA --> OTEL
+
+    OTEL --> PROM
+    PROM --> GRAF
+    LOG --> GRAF
+
+    AUTH --> GO
+    RBAC --> JAVA
+    AUDIT --> LOG
 ```
 
-*Architecture overview: the diagram describes the intended component relationships. Dashed connections do not imply that runtime integration is complete.*
+*This is the target architecture. Each connection must be checked against actual implementation before being represented as a deployed integration.*
 
-### Component responsibilities
+---
 
-| Component | Technology | Responsibility |
+## 3. Technology Stack
+
+| Layer | Technologies | Responsibility |
 |---|---|---|
-| Edge agent | C | Systems-programming and edge-agent foundation. |
-| Control plane | Go | Central control-plane service foundation. |
-| Diagnostics | Python / FastAPI | Diagnostics API and automated tests. |
-| Policy service | Java / Spring Boot | Policy-oriented backend service foundation. |
-| Shared contracts | JSON Schema / Protocol Buffers | Shared data and protocol definitions. |
-| Local environment | Docker Compose | Local multi-service development configuration. |
-| CI | GitHub Actions | Automated service test execution. |
+| Systems | C | Edge-agent development |
+| Control plane | Go | Infrastructure coordination |
+| Diagnostics | Python, FastAPI | Diagnostics APIs |
+| Backend | Java, Spring Boot | Policy-oriented services |
+| Contracts | JSON Schema, Protocol Buffers | Service interoperability |
+| Messaging | Event-driven architecture | Distributed communication |
+| Containers | Docker, Docker Compose | Development environments |
+| Orchestration | Kubernetes | Deployment and orchestration |
+| Observability | OpenTelemetry, Prometheus, Grafana | Monitoring and telemetry |
+| Security | OIDC, RBAC, TLS | Identity and access control |
+| Testing | Pytest, Go Test, Maven | Automated verification |
+| CI/CD | GitHub Actions | Build and test automation |
 
-## 04 · Core Engineering Areas
+---
 
-### 4.1 Control-plane engineering
-
-The Go service establishes the control-plane foundation.
-
-Key engineering areas:
-
-- Service organization and modularity.
-- HTTP and API-oriented backend development.
-- Input and event validation.
-- Infrastructure control concepts.
-- Testable service boundaries.
-
-### 4.2 Edge systems engineering
-
-The C component explores systems-level development for resource-constrained environments.
-
-Key engineering areas:
-
-- Lightweight agent architecture.
-- Systems programming fundamentals.
-- Edge-to-control-plane communication concepts.
-- Resource-conscious implementation.
-
-### 4.3 Diagnostics engineering
-
-The Python diagnostics service uses FastAPI.
-
-Verified local test baseline:
-
-```text
-3 passed
-```
-
-Key engineering areas:
-
-- FastAPI application structure.
-- Request handling and validation.
-- Automated tests with Pytest.
-- Independent service development.
-
-### 4.4 Policy-service engineering
-
-The Java service provides a separate backend boundary for policy-oriented functionality.
-
-Key engineering areas:
-
-- Java backend development.
-- Spring Boot service structure.
-- Maven-based build and test workflow.
-- Separation of service responsibilities.
-
-### 4.5 Shared contracts
-
-The contracts directory provides a place for shared data and protocol definitions.
-
-The goal is to make communication boundaries between services explicit and easier to maintain.
-
-## 05 · Technology Stack
-
-| Category | Technology |
-|---|---|
-| Systems programming | C |
-| Control-plane development | Go 1.22 |
-| Diagnostics backend | Python 3.12, FastAPI |
-| Policy backend | Java 21, Spring Boot |
-| API concepts | HTTP, REST, JSON |
-| Shared contracts | JSON Schema, Protocol Buffers |
-| Containerization | Docker, Docker Compose |
-| Python testing | Pytest |
-| Go testing | Go test |
-| Java build and testing | Maven |
-| CI/CD | GitHub Actions |
-| Version control | Git, GitHub |
-
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=c,go,python,java,fastapi,spring,docker,linux,git,github,maven&perline=6" alt="APEXCORE-X technology stack"/>
-</p>
-
-## 06 · Repository Structure
+## 4. Repository Structure
 
 ```text
 APEXCORE-X/
@@ -210,17 +152,21 @@ APEXCORE-X/
 │       └── ci.yml
 │
 ├── agent/
-│   └── C-based edge agent components
+│   └── C edge agent
 │
 ├── contracts/
-│   └── Shared schemas and protocol definitions
+│   ├── schemas/
+│   └── protocols/
 │
 ├── docs/
-│   └── Architecture, engineering and security documentation
+│   ├── architecture/
+│   ├── engineering/
+│   ├── security/
+│   └── operations/
 │
 ├── services/
 │   ├── control-plane/
-│   │   └── Go service
+│   │   └── Go application
 │   │
 │   ├── diagnostics/
 │   │   ├── app/
@@ -232,7 +178,16 @@ APEXCORE-X/
 │   │   └── requirements.txt
 │   │
 │   └── policy-service/
-│       └── Java / Spring Boot service
+│       └── Java Spring Boot application
+│
+├── infrastructure/
+│   ├── docker/
+│   ├── kubernetes/
+│   └── monitoring/
+│
+├── scripts/
+│
+├── tests/
 │
 ├── .env.example
 ├── .gitignore
@@ -242,41 +197,267 @@ APEXCORE-X/
 └── README.md
 ```
 
-*This is a high-level tree. Some nested implementation files are intentionally omitted.*
+*The additional directories above are architectural organization examples. Retain only paths that exist in the actual repository.*
 
-## 07 · Getting Started
+---
+
+## 5. Platform Components
+
+### 5.1 Edge Agent — C
+
+The edge-agent component represents the systems-level foundation of APEXCORE-X.
+
+Engineering responsibilities:
+
+- Lightweight agent development.
+- Edge-node interaction.
+- Resource-conscious implementation.
+- System-level communication.
+- Health and status reporting.
+- Failure-state handling.
+
+### 5.2 Control Plane — Go
+
+The control plane provides the central backend foundation.
+
+Engineering responsibilities:
+
+- Infrastructure coordination.
+- Node lifecycle management.
+- Service communication.
+- Event processing.
+- Request validation.
+- State management.
+- Failure handling.
+
+### 5.3 Diagnostics Service — Python
+
+The diagnostics service uses FastAPI.
+
+Engineering responsibilities:
+
+- REST API development.
+- Diagnostics processing.
+- Structured request handling.
+- Input validation.
+- Automated testing.
+- Service-level error handling.
+
+Known diagnostics structure:
+
+```text
+services/diagnostics/
+├── app/
+│   ├── __init__.py
+│   └── main.py
+├── tests/
+│   └── test_diagnostics.py
+├── Dockerfile
+└── requirements.txt
+```
+
+### 5.4 Policy Service — Java
+
+The Java service provides a separate backend boundary for policy-oriented operations.
+
+Engineering responsibilities:
+
+- Policy service architecture.
+- Backend request processing.
+- Service separation.
+- Policy validation.
+- Build and test management.
+
+### 5.5 Shared Contracts
+
+The contracts layer establishes common definitions for cross-service communication.
+
+Engineering objectives:
+
+- Structured data definitions.
+- Schema validation.
+- Protocol consistency.
+- Versioned contracts.
+- Cross-language interoperability.
+
+---
+
+## 6. Development Phases
+
+The following five phases define the complete project development lifecycle. Their completion status should reflect verified implementation and test evidence.
+
+### Phase 1 — Core Infrastructure Foundations
+
+**Objective:** Establish the polyglot repository and foundational service architecture.
+
+| Deliverable | Expected outcome |
+|---|---|
+| Repository architecture | Modular project structure |
+| C edge agent | Systems-level component |
+| Go control plane | Backend service foundation |
+| Python diagnostics | FastAPI application |
+| Java policy service | Backend service foundation |
+| Shared contracts | Common data definitions |
+| Docker configuration | Local development setup |
+| GitHub Actions | Automated test workflow |
+
+**Verification commands:**
+
+```bash
+go test ./...
+python -m pytest -q
+mvn test
+docker compose config
+```
+
+### Phase 2 — Distributed Coordination and Reliability
+
+**Objective:** Establish dependable coordination between distributed infrastructure components.
+
+| Capability | Engineering objective |
+|---|---|
+| Node registration | Identify infrastructure components |
+| Heartbeat lifecycle | Track node availability |
+| State management | Maintain node status |
+| Event processing | Process infrastructure events |
+| Duplicate handling | Prevent repeated side effects |
+| Failure detection | Identify unhealthy components |
+| Recovery handling | Support controlled recovery |
+| Integration tests | Validate service interactions |
+
+**Architecture:**
+
+```mermaid
+flowchart TD
+    A["Edge Agent"] --> B["Node Registration"]
+    B --> C["Control Plane"]
+    C --> D["Heartbeat Processing"]
+    D --> E["State Management"]
+    E --> F{"Node Healthy?"}
+    F -->|Yes| G["Continue Monitoring"]
+    F -->|No| H["Failure Investigation"]
+    H --> I["Controlled Recovery"]
+    I --> J["Recovery Verification"]
+```
+
+### Phase 3 — Observability and Monitoring
+
+**Objective:** Make infrastructure behavior measurable and understandable.
+
+| Capability | Technology | Objective |
+|---|---|---|
+| Telemetry | OpenTelemetry | Collect telemetry |
+| Metrics | Prometheus | Monitor system metrics |
+| Dashboards | Grafana | Visualize operational state |
+| Logging | Structured logs | Support debugging |
+| Diagnostics | Python | Analyze service conditions |
+| Correlation | Trace context | Connect service operations |
+
+**Monitoring architecture:**
+
+```mermaid
+flowchart LR
+    A["Go Service"] --> D["OpenTelemetry"]
+    B["Python Service"] --> D
+    C["Java Service"] --> D
+    D --> E["Metrics and Traces"]
+    E --> F["Prometheus"]
+    E --> G["Tracing Backend"]
+    F --> H["Grafana"]
+    G --> H
+```
+
+### Phase 4 — Security and Governance
+
+**Objective:** Establish secure infrastructure access and controlled operational behavior.
+
+| Security area | Engineering objective |
+|---|---|
+| Authentication | Verify user and service identities |
+| Authorization | Enforce access permissions |
+| RBAC | Separate operational roles |
+| TLS | Protect network communication |
+| Secret management | Protect credentials |
+| Audit logging | Record sensitive actions |
+| Input validation | Reduce invalid requests |
+| Policy validation | Enforce defined constraints |
+
+**Security workflow:**
+
+```mermaid
+flowchart TD
+    A["Incoming Request"] --> B["Identity Verification"]
+    B --> C{"Authenticated?"}
+    C -->|No| D["Reject Request"]
+    C -->|Yes| E["Authorization"]
+    E --> F{"Permission Granted?"}
+    F -->|No| G["Access Denied"]
+    F -->|Yes| H["Policy Evaluation"]
+    H --> I["Controlled Operation"]
+    I --> J["Audit Record"]
+```
+
+### Phase 5 — Infrastructure Orchestration and Recovery
+
+**Objective:** Develop controlled infrastructure operations and verifiable recovery workflows.
+
+| Capability | Engineering objective |
+|---|---|
+| Container orchestration | Manage service deployment |
+| Kubernetes | Explore cluster operations |
+| Event-driven workflows | Coordinate operational events |
+| Remediation | Support controlled corrective actions |
+| Recovery verification | Validate expected outcomes |
+| Failure simulation | Test system resilience |
+| Operational approval | Protect sensitive actions |
+| Integration testing | Verify end-to-end behavior |
+
+**Recovery workflow:**
+
+```mermaid
+flowchart TD
+    A["Infrastructure Event"] --> B["Diagnostics"]
+    B --> C["Policy Evaluation"]
+    C --> D{"Action Authorized?"}
+    D -->|No| E["Escalate for Review"]
+    D -->|Yes| F["Controlled Remediation"]
+    F --> G["Health Verification"]
+    G --> H{"Recovered?"}
+    H -->|Yes| I["Record Successful Recovery"]
+    H -->|No| J["Escalate Incident"]
+```
+
+---
+
+## 7. Development and Execution
 
 ### Prerequisites
 
 | Tool | Version |
 |---|---|
-| Git | Recent version |
-| Go | 1.22 or later |
+| Git | Recent stable release |
+| Go | 1.22+ |
 | Python | 3.12 |
 | Java | JDK 21 |
 | Maven | Compatible version |
-| Docker | Docker Engine or Docker Desktop |
+| Docker | Stable release |
 | Docker Compose | Compose plugin |
 
-### Clone the repository
+### Clone
 
 ```bash
 git clone https://github.com/akankshad1712/APEXCORE-X.git
-
 cd APEXCORE-X
 ```
 
-### Run Go tests
+### Go
 
 ```bash
 cd services/control-plane
-
 go test ./...
 ```
 
-### Run Python diagnostics tests
-
-From the diagnostics directory:
+### Python
 
 ```powershell
 cd services/diagnostics
@@ -290,195 +471,128 @@ python -m pip install -r requirements.txt
 python -m pytest -q
 ```
 
-For Linux or macOS, activate the virtual environment using:
-
-```bash
-source .venv/bin/activate
-```
-
-### Run Java tests
+### Java
 
 ```bash
 cd services/policy-service
-
 mvn test
 ```
 
-### Validate Docker Compose configuration
+### Docker
 
 From the repository root:
 
 ```bash
 docker compose config
-```
-
-If the required environment variables and services are configured:
-
-```bash
 docker compose up --build
 ```
 
-Stop the containers:
+Stop containers:
 
 ```bash
 docker compose down
 ```
 
-## 08 · Continuous Integration
+---
 
-APEXCORE-X includes a GitHub Actions workflow for automated testing of its Go, Python, and Java service foundations.
+## 8. Testing and Quality Engineering
+
+APEXCORE-X uses language-specific testing tools.
+
+| Component | Testing tool | Command |
+|---|---|---|
+| Go | Go Test | `go test ./...` |
+| Python | Pytest | `python -m pytest -q` |
+| Java | Maven | `mvn test` |
+| C | Project-specific test framework | Verify configured test command |
+
+Known local diagnostics test result:
+
+```text
+3 passed
+```
+
+### Quality objectives
+
+- Repeatable tests.
+- Service-level validation.
+- Regression detection.
+- Integration testing.
+- Failure handling.
+- Contract validation.
+- CI-based verification.
 
 ### CI workflow
 
 ```mermaid
 flowchart TD
-    A["Push / Pull Request"] --> B["GitHub Actions"]
-    B --> C["Go Test Job"]
-    B --> D["Python Test Job"]
-    B --> E["Java Test Job"]
-
-    C --> F["go test ./..."]
-    D --> G["python -m pytest -q"]
-    E --> H["mvn test"]
-
-    F --> I["Workflow Results"]
-    G --> I
-    H --> I
+    A["Developer Push"] --> B["GitHub Actions"]
+    B --> C["Go Tests"]
+    B --> D["Python Tests"]
+    B --> E["Java Tests"]
+    C --> F["CI Results"]
+    D --> F
+    E --> F
 ```
 
-| Job | Runtime | Test command |
-|---|---|---|
-| Go | Go 1.22 | `go test ./...` |
-| Python | Python 3.12 | `python -m pytest -q` |
-| Java | Java 21 | `mvn test` |
+[View GitHub Actions](https://github.com/akankshad1712/APEXCORE-X/actions)
 
-View the workflow:
+---
 
-[**GitHub Actions — APEXCORE-X**](https://github.com/akankshad1712/APEXCORE-X/actions)
+## 9. Security Principles
 
-## 09 · Reliability and Security Principles
+APEXCORE-X is designed with security-oriented engineering principles.
 
-The project uses the following principles to guide its engineering direction:
+- Least-privilege access.
+- Authentication and authorization boundaries.
+- Secure configuration.
+- Input validation.
+- Protected credentials.
+- Auditable operations.
+- Controlled infrastructure changes.
+- Explicit failure handling.
 
-| Principle | Purpose |
+**Production readiness:** A working development prototype does not automatically establish production readiness. Security controls, distributed integration, resilience testing, deployment configuration, and operational procedures must be independently verified.
+
+---
+
+## 10. Engineering Quality Standards
+
+| Area | Quality objective |
 |---|---|
-| Input validation | Handle unexpected or malformed data safely. |
-| Service boundaries | Keep responsibilities modular. |
-| Least privilege | Limit unnecessary operational permissions. |
-| Human oversight | Keep high-impact operations reviewable. |
-| Auditability | Make important decisions traceable. |
-| Failure isolation | Reduce unintended impact between components. |
-| Idempotent design | Reduce duplicate side-effect risks where implemented. |
-| Secure configuration | Keep credentials and secrets out of source control. |
-| Automated testing | Make verification repeatable. |
+| Code organization | Modular source structure |
+| Maintainability | Readable and documented code |
+| Testing | Automated verification |
+| Reliability | Predictable error handling |
+| Security | Protected configuration |
+| Architecture | Explicit service boundaries |
+| CI/CD | Repeatable build and test workflow |
+| Documentation | Clear engineering decisions |
 
-**Security maturity:** APEXCORE-X is an engineering MVP, not a certified or production-ready infrastructure platform. Production use would require security reviews, authentication and authorization, transport security, deployment hardening, persistent-state design, and operational validation.
+---
 
-## 10 · Current Status and Roadmap
+## 11. Limitations and Scope
 
-The project distinguishes between existing foundations and future engineering goals.
+APEXCORE-X is an evolving engineering project.
 
-| Capability | Status |
-|---|---|
-| Polyglot repository structure | Established |
-| Python diagnostics service | Implemented; 3 local tests passed |
-| Go control-plane service | Service foundation |
-| Java policy service | Service foundation |
-| C agent component | Repository component |
-| Shared contracts directory | Established |
-| Multi-language CI workflow | Configured |
-| Durable distributed node state | Future work |
-| End-to-end event integration | Future work |
-| Kafka event streaming | Planned |
-| OpenTelemetry integration | Planned |
-| Prometheus / Grafana | Planned |
-| OIDC / RBAC / mTLS | Planned |
-| Kubernetes deployment | Planned |
-| Automated production remediation | Not implemented |
+Its architecture and roadmap cover distributed infrastructure, diagnostics, security, observability, and orchestration. A roadmap item must not be interpreted as an implemented capability without corresponding source code and verification.
 
-### Development roadmap
+Before production deployment, the platform requires appropriate implementation evidence for:
 
-**Phase 1 — Service foundations**
+- End-to-end service communication.
+- Persistent distributed state.
+- Secure authentication and authorization.
+- Monitoring and alerting.
+- Failure recovery.
+- Infrastructure orchestration.
+- Load and resilience testing.
+- Deployment and security hardening.
 
-- [x] Establish a polyglot repository.
-- [x] Create Go, Python, and Java service foundations.
-- [x] Establish a shared contracts directory.
-- [x] Configure multi-language CI.
-- [x] Add Python diagnostics tests.
+---
 
-**Phase 2 — Distributed reliability**
+## 12. Contributing
 
-- [ ] Define end-to-end event contracts.
-- [ ] Introduce durable node state.
-- [ ] Implement heartbeat lifecycle management.
-- [ ] Handle duplicate and out-of-order events.
-- [ ] Expand integration and failure-injection tests.
-
-**Phase 3 — Observability**
-
-- [ ] Integrate OpenTelemetry.
-- [ ] Add Prometheus metrics.
-- [ ] Build Grafana dashboards.
-- [ ] Improve diagnostics and incident correlation.
-- [ ] Establish reliability benchmarks.
-
-**Phase 4 — Security and governance**
-
-- [ ] Introduce OIDC authentication.
-- [ ] Add role-based access control.
-- [ ] Implement mutual TLS.
-- [ ] Strengthen policy enforcement.
-- [ ] Expand audit and security testing.
-
-**Phase 5 — Orchestration and recovery**
-
-- [ ] Explore Kubernetes deployment.
-- [ ] Develop controlled event-driven orchestration.
-- [ ] Build simulated remediation workflows.
-- [ ] Add recovery verification.
-- [ ] Evaluate production-readiness requirements.
-
-## 11 · Engineering Challenges
-
-APEXCORE-X explores engineering questions such as:
-
-1. How should distributed nodes communicate when network connectivity is unreliable?
-2. How can a control plane distinguish fresh events from duplicate or stale events?
-3. How should independent services share contracts without becoming tightly coupled?
-4. How can operational decisions remain reviewable?
-5. How should high-impact operations require human authorization?
-6. How can recovery be verified instead of simply assumed?
-7. How can multiple programming languages coexist within a consistent engineering workflow?
-
-These questions shape the project's architecture, implementation priorities, and testing strategy.
-
-## 12 · Engineering Domains
-
-This project explores concepts relevant to:
-
-- Backend Engineering
-- Distributed Systems
-- Systems Programming
-- Platform Engineering
-- Infrastructure Engineering
-- Site Reliability Engineering
-- API Development
-- Cloud-Native Architecture
-- Reliability Engineering
-- DevOps and CI/CD
-- Automated Testing
-- Security-Oriented Software Design
-
-## 13 · Contributing
-
-Contributions, technical feedback, architecture discussions, and issue reports are welcome.
-
-1. Fork the repository.
-2. Create a feature branch.
-3. Make focused, testable changes.
-4. Add or update relevant tests.
-5. Run the appropriate service tests.
-6. Submit a pull request with a clear description.
+Contributions and technical feedback are welcome.
 
 ```bash
 git checkout -b feature/your-feature-name
@@ -490,17 +604,32 @@ git commit -m "feat: describe your change"
 git push origin feature/your-feature-name
 ```
 
-## 14 · Project Limitations
+Pull requests should include:
 
-APEXCORE-X is an actively developed engineering MVP.
+- Problem description.
+- Implementation details.
+- Testing evidence.
+- Architectural impact.
+- Known limitations.
 
-It demonstrates a multi-language repository structure, backend service foundations, systems-engineering exploration, and automated quality practices.
+---
 
-It should not currently be treated as a production-ready edge orchestration or automated infrastructure recovery platform.
+## 13. Project Information
 
-Do not connect this prototype to production infrastructure or use it to execute real infrastructure remediation without the required implementation, authorization, testing, and security controls.
+| Attribute | Details |
+|---|---|
+| Project | APEXCORE-X |
+| Category | Infrastructure and Systems Engineering |
+| Architecture | Modular, polyglot services |
+| Languages | C, Go, Python, Java |
+| Diagnostics | FastAPI |
+| Backend | Spring Boot |
+| Testing | Go Test, Pytest, Maven |
+| CI/CD | GitHub Actions |
+| Repository | GitHub |
+| Maintainer | Akanksha Deshmukh |
 
-## 15 · Maintainer
+## Maintainer
 
 **Akanksha Deshmukh**
 
@@ -511,14 +640,12 @@ Software Engineer | Backend Engineering | Systems Programming | Distributed Syst
 
 ---
 
-<p align="center">
-  <strong>APEXCORE-X</strong>
-  <br/>
-  <em>Build systems that can explain their state, justify their decisions, and verify their recovery.</em>
-  <br/><br/>
-  <a href="https://github.com/akankshad1712/APEXCORE-X">Explore Repository</a>
-  &nbsp; · &nbsp;
-  <a href="https://github.com/akankshad1712/APEXCORE-X/issues">Report an Issue</a>
-  &nbsp; · &nbsp;
-  <a href="https://github.com/akankshad1712/APEXCORE-X/actions">View CI</a>
-</p>
+<div align="center">
+
+# APEXCORE-X
+
+### OBSERVE. COORDINATE. SECURE. VERIFY.
+
+**Engineering reliable foundations for distributed infrastructure.**
+
+</div>
