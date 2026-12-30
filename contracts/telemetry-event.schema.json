@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "APEXCORE-X Heartbeat",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "node_id",
+    "sequence",
+    "cpu_percent",
+    "memory_percent",
+    "agent_version"
+  ],
+  "properties": {
+    "node_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "cpu_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "memory_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "agent_version": {
+      "type": "string",
+      "maxLength": 32
+    }
+  }
+}

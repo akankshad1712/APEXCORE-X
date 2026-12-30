@@ -1,0 +1,36 @@
+services:
+  control-plane:
+    build: ./services/control-plane
+    ports: ["8080:8080"]
+    environment:
+      PORT: "8080"
+    healthcheck:
+      test: ["CMD", "/bin/sh", "-c", "wget -q -O- http://localhost:8080/healthz >/dev/null"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+  policy-service:
+    build: ./services/policy-service
+    ports: ["8081:8081"]
+    environment:
+      SERVER_PORT: "8081"
+    healthcheck:
+      test: ["CMD", "sh", "-c", "wget -q -O- http://localhost:8081/actuator/health >/dev/null"]
+      interval: 15s
+      timeout: 4s
+      retries: 5
+  diagnostics:
+    build: ./services/diagnostics
+    ports: ["8082:8082"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8082/healthz')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+  edge-agent:
+    build: ./agent/c
+    depends_on:
+      control-plane:
+        condition: service_healthy
+    command: ["--url", "http://control-plane:8080", "--node-id", "edge-demo-01", "--interval", "5"]
+    restart: unless-stopped

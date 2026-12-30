@@ -1,0 +1,14 @@
+syntax = "proto3";
+package apexcore.v1;
+option go_package = "apexcore/contracts/gen/go/apexcore/v1";
+message HeartbeatRequest {
+  string node_id = 1;
+  uint64 sequence = 2;
+  double cpu_percent = 3;
+  double memory_percent = 4;
+  string agent_version = 5;
+}
+message HeartbeatResponse { bool accepted = 1; string status = 2; }
+service EdgeControlPlane {
+  rpc SendHeartbeat(HeartbeatRequest) returns (HeartbeatResponse);
+}

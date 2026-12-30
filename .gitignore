@@ -1,0 +1,8 @@
+.env
+*.log
+*.out
+*.class
+__pycache__/
+.pytest_cache/
+target/
+bin/
